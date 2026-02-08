@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Velocity Run | Prototipo Final</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+
+  <style>
+    :root {
+      --velocity-blue: #0d6efd;
+      --velocity-dark: #0f172a;
+    }
+    body { font-family: 'Inter', system-ui, sans-serif; background-color: #ffffff; color: #1e293b; }
+    
+   
+    .hero-carousel .carousel-item { height: 80vh; min-height: 500px; background-color: #000; }
+    .hero-carousel img { object-fit: cover; height: 100%; width: 100%; filter: brightness(0.6); }
+    
+    .product-card { border: none; border-radius: 0; transition: transform 0.3s ease; height: 100%; }
+    .product-card:hover { transform: translateY(-10px); }
+    .img-container { 
+      aspect-ratio: 1/1; 
+      overflow: hidden; 
+      background: #f8fafc; 
+      position: relative;
+    }
+    .img-container img { width: 100%; height: 100%; object-fit: cover; transition: opacity 0.3s; }
+    
+    
+    .badge-v { position: absolute; top: 12px; left: 12px; z-index: 5; border-radius: 0; padding: 6px 14px; font-weight: bold; text-transform: uppercase; font-size: 0.75rem; }
+
+   
+    .athlete-bg {
+      background: linear-gradient(rgba(0,0,0,0.8), rgba(0,0,0,0.8)), 
+                  url('https://images.unsplash.com/photo-1476480862126-209bfaa8edc8?auto=format&fit=crop&w=1600&q=80');
+      background-size: cover; background-position: center; background-attachment: fixed; color: white; padding: 100px 0;
+    }
+    .athlete-portrait { width: 150px; height: 150px; object-fit: cover; border: 4px solid var(--velocity-blue); border-radius: 50%; }
+
+    
+    .footer-main { background-color: #000; color: #fff; padding: 80px 0 30px 0; }
+    .newsletter-box { background-color: #111; border: 1px solid #333; padding: 30px; border-radius: 4px; }
+    .btn-buy { border-radius: 0; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; }
+  </style>
+</head>
+<body>
+
+  <nav class="navbar navbar-expand-lg navbar-dark bg-black sticky-top py-3">
+    <div class="container">
+      <a class="navbar-brand fw-black fs-3" href="#">VELOCITY<span class="text-primary">RUN</span></a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navV">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navV">
+        <ul class="navbar-nav ms-auto fw-bold">
+          <li class="nav-item"><a class="nav-link" href="#running">RUNNING</a></li>
+          <li class="nav-item"><a class="nav-link" href="#training">TRAINING</a></li>
+          <li class="nav-item"><a class="nav-link" href="#lifestyle">LIFESTYLE</a></li>
+          <li class="nav-item"><a class="nav-link" href="#special">EDICIÓN ESPECIAL</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <header id="mainHero" class="carousel slide" data-bs-ride="carousel">
+    <div class="carousel-inner hero-carousel">
+      <div class="carousel-item active">
+        <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=1600&q=80" alt="Zapatilla Velocity">
+        <div class="carousel-caption text-start mb-5 pb-5">
+          <span class="badge bg-primary mb-3">TOP RATED</span>
+          <h1 class="display-1 fw-bold">VELOCITY X-PRO</h1>
+          <p class="fs-4">L 2,899.00 — Tecnología avanzada para corredores de alto rendimiento.</p>
+          <a href="#special" class="btn btn-primary btn-lg px-5 py-3 btn-buy">COMPRAR AHORA</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container py-5">
+    <section id="running" class="mb-5 pb-5">
+      <h2 class="fw-bold mb-4 border-start border-primary border-5 ps-3">ZAPATILLAS RUNNING</h2>
+      <div class="row row-cols-2 row-cols-md-3 row-cols-lg-4 g-4" id="grid-running"></div>
+    </section>
+
+    <section id="training" class="mb-5 pb-5">
+      <h2 class="fw-bold mb-4 border-start border-primary border-5 ps-3">TRAINING & GYM</h2>
+      <div class="row row-cols-2 row-cols-md-3 row-cols-lg-4 g-4" id="grid-training"></div>
+    </section>
+
+    <section class="athlete-bg text-center my-5 shadow">
+      <div class="container">
+        <img src="https://images.unsplash.com/photo-1596333123844-30d8d778d946?auto=format&fit=crop&w=400&h=400" class="athlete-portrait mb-4 shadow-lg" alt="Camila Torres">
+        <h3 class="display-4 fw-bold">CAMILA TORRES</h3>
+        <p class="text-primary fw-bold fs-5">CAMPEONA OLÍMPICA 800M</p>
+        <div class="row justify-content-center">
+          <div class="col-md-8">
+            <p class="display-6 fst-italic">"Con Velocity X-Pro encontré la estabilidad y explosividad que necesitaba para mi carrera profesional."</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="lifestyle" class="mb-5 pb-5">
+      <h2 class="fw-bold mb-4 border-start border-primary border-5 ps-3">LIFESTYLE URBANO</h2>
+      <div class="row row-cols-2 row-cols-md-3 row-cols-lg-4 g-4" id="grid-lifestyle"></div>
+    </section>
+
+    <section id="special" class="mb-5">
+      <h2 class="fw-bold mb-4 text-danger border-start border-danger border-5 ps-3">EDICIÓN ESPECIAL LIMITADA</h2>
+      <div class="row row-cols-2 row-cols-md-3 row-cols-lg-4 g-4" id="grid-special"></div>
+    </section>
+  </main>
+
+  <footer class="footer-main">
+    <div class="container">
+      <div class="row g-5 align-items-center">
+        <div class="col-lg-6">
+          <h2 class="fw-bold mb-3 display-5">ÚNETE A LOS <span class="text-primary">+10,000</span> CORREDORES</h2>
+          <p class="text-secondary mb-4 fs-5">Síguenos en nuestras redes para preventas exclusivas y consejos de entrenamiento profesional.</p>
+          <div class="d-flex gap-3">
+            <a href="#" class="btn btn-outline-light px-4 py-2 fw-bold">INSTAGRAM</a>
+            <a href="#" class="btn btn-outline-light px-4 py-2 fw-bold">TIKTOK</a>
+            <a href="#" class="btn btn-outline-light px-4 py-2 fw-bold">YOUTUBE</a>
+          </div>
+          <div class="mt-5">
+            <h6 class="text-uppercase fw-bold text-primary mb-3">Contacto Directo</h6>
+            <p class="mb-1 text-secondary">Soporte: info@velocityrun.com</p>
+            <p class="text-secondary">WhatsApp: +504 9999-9999</p>
+          </div>
+        </div>
+        
+        <div class="col-lg-6">
+          <div class="newsletter-box">
+            <h4 class="fw-bold mb-3">Newsletter Exclusiva</h4>
+            <p class="text-secondary small mb-4">Recibe lanzamientos de edición limitada antes que nadie. Sin spam, solo rendimiento.</p>
+            <form>
+              <div class="mb-3">
+                <input type="email" class="form-control bg-transparent text-white border-secondary py-3" placeholder="Tu correo electrónico">
+              </div>
+              <button type="submit" class="btn btn-primary w-100 py-3 fw-bold btn-buy">SUSCRIBIRME AHORA</button>
+            </form>
+          </div>
+        </div>
+      </div>
+
+      <hr class="my-5 opacity-25">
+      
+      <div class="row align-items-center">
+        <div class="col-md-6 text-center text-md-start">
+          <p class="mb-0 small opacity-50">© 2026 VELOCITY RUN STARTUP. Todos los derechos reservados.</p>
+        </div>
+        <div class="col-md-6 text-center text-md-end">
+          <p class="mb-0 small opacity-50">Desarrollado con Bootstrap 5.3.8</p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+
+  <script>
+   
+    const datasets = {
+      running: ['1542291026-7eec264c27ff', '1595950653106-6c9ebd614d3a', '1606107557195-0e29a4b5b4aa', '1491553895911-0055eca6402d', '1539185441755-769473a23570', '1512374382149-233c42b6a83b', '1562183241-b937e95585b6', '1608231387042-66d1773070a5', '1605348532760-6753d2c43329', '1551107696-a4b0c5a0d9a2', '1460353581641-37baddab0fa2', '1584735175315-9d5df23860e6'],
+      training: ['1606107557195-0e29a4b5b4aa', '1584735175315-9d5df23860e6', '1574680096145-d05b474e2155', '1593079831268-3381b0db4a77', '1583454110551-21f2fa2afe61', '1605348532760-6753d2c43329', '1518611012118-696072aa579a', '1556817411-31ae72fa3ea0', '1599058917232-d750c18590e6', '1597461750961-d009228805f1', '1517836357463-d25dfeac3438', '1534438327276-14e5300c3a48'],
+      lifestyle: ['1525966222134-fcfa99b8ae77', '1549298916-b41d501d3772', '1585944672394-4c58a015c1fb', '1603808033192-082d6919d3e1', '1560769629-975ec94e6a86', '1505740420928-5e560c06d30e', '1595341888016-a392ef81b7de', '1515955656352-a1fa3ffcd111', '1600185365483-26d7a4cc7519', '1600185365926-3a2ce3cdb9eb', '1556906781-9a412961c28c', '1494496195158-c3becb4f2475'],
+      special: ['1606107557195-0e29a4b5b4aa', '1560769629-975ec94e6a86', '1512374382149-233c42b6a83b', '1595950653106-6c9ebd614d3a', '1605348532760-6753d2c43329', '1551107696-a4b0c5a0d9a2', '1539185441755-769473a23570', '1542291026-7eec264c27ff', '1491553895911-0055eca6402d', '1515955656352-a1fa3ffcd111', '1556906781-9a412961c28c', '1523275335684-37898b6baf30']
+    };
+
+   
+    const fallback = "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=600&h=600&q=80";
+
+    function populate(gridId, list, prefix, tag, tagClass) {
+      const grid = document.getElementById(gridId);
+      list.forEach((imgId, i) => {
+        const price = Math.floor(Math.random() * (3500 - 1800) + 1800);
+        grid.innerHTML += `
+          <div class="col">
+            <div class="card product-card shadow-sm">
+              <div class="img-container">
+                <span class="badge ${tagClass} badge-v">${tag}</span>
+                <img src="https://images.unsplash.com/photo-${imgId}?auto=format&fit=crop&w=600&h=600&q=80" 
+                     onerror="this.src='${fallback}'" 
+                     alt="Shoe ${prefix}">
+              </div>
+              <div class="card-body p-3">
+                <h6 class="fw-bold mb-1">${prefix} Elite v.${i+1}</h6>
+                <p class="text-muted small mb-3">Professional Grade</p>
+                <div class="d-flex justify-content-between align-items-center">
+                  <span class="fw-bold text-primary fs-5">L ${price.toLocaleString()}</span>
+                  <button class="btn btn-dark btn-sm btn-buy px-3 py-2">Añadir</button>
+                </div>
+              </div>
+            </div>
+          </div>`;
+      });
+    }
+
+    populate('grid-running', datasets.running, 'Velocity Run', 'PRO', 'bg-primary');
+    populate('grid-training', datasets.training, 'Power Trainer', 'GYM', 'bg-dark text-white');
+    populate('grid-lifestyle', datasets.lifestyle, 'Urban Flex', 'CHILL', 'bg-warning text-dark');
+    populate('grid-special', datasets.special, 'Exclusive SE', 'LIMITADO', 'bg-danger text-white');
+  </script>
+</body>
+</html>
